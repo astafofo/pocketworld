@@ -1,0 +1,2 @@
+.island-vignette{width:125px;max-height:48px;align-self:center;object-fit:contain;opacity:.85}
+@media(max-width:900px){.island-vignette{display:none}}

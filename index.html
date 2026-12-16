@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f1e8">
+  <meta name="description" content="Pocketworld is a tiny isometric island builder, drawn with original canvas art.">
+  <title>Pocketworld — make a little island</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/island.css">
+  <link rel="stylesheet" href="css/artwork.css">
+  <script src="js/builder.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pocketworld home"><span class="brand-glyph" aria-hidden="true">▰</span> pocketworld</a>
+    <p class="strapline">A PLACE, MADE SMALL</p>
+    <div class="top-actions">
+      <label class="seed-label" for="seed-input">SEED <input id="seed-input" type="text" value="moss-17" maxlength="24"></label>
+      <button id="generate" class="quiet-button">NEW ISLAND ↻</button>
+      <button id="lighting" class="quiet-button" aria-pressed="false">☼ DAY</button>
+    </div>
+  </header>
+  <main>
+    <div class="workspace">
+      <div class="board-heading"><div><p class="eyebrow">YOUR LITTLE PLACE</p><h1>Make room for <em>wonder.</em></h1></div><img class="island-vignette" src="assets/island-note.svg" alt="" aria-hidden="true"><p id="status" role="status" aria-live="polite">A new shore is waiting.</p></div>
+      <div class="canvas-wrap">
+        <canvas id="island" tabindex="0" aria-label="Isometric island board. Select a tool, then tap a tile to build. Drag to pan; use the mouse wheel or zoom controls to change scale. Focus the board and use arrow keys to move, Enter or Space to build."></canvas>
+        <div class="canvas-corner" aria-hidden="true">POCKET ATLAS / 001</div>
+        <div class="zoom-tools" aria-label="View controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-readout" aria-label="Current zoom">100%</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="center-board" aria-label="Center island">⌖</button></div>
+        <p class="gesture-hint">TAP TO BUILD <span>·</span> DRAG TO WANDER <span>·</span> SCROLL TO ZOOM</p>
+      </div>
+      <section class="island-tools" aria-label="Island actions">
+        <div class="tool-group history-tools"><span class="tool-caption">EDIT</span><button id="undo" aria-label="Undo" disabled>↶</button><button id="redo" aria-label="Redo" disabled>↷</button><button id="save">SAVE</button><button id="load">LOAD</button><button id="export">PNG ↓</button></div>
+        <div class="palette" aria-label="Inventory">
+          <div class="tool-group"><span class="tool-caption">GROUND</span>
+            <button class="tool selected" data-kind="terrain" data-value="grass" aria-pressed="true"><i class="swatch grass"></i>Grass</button>
+            <button class="tool" data-kind="terrain" data-value="sand" aria-pressed="false"><i class="swatch sand"></i>Sand</button>
+            <button class="tool" data-kind="terrain" data-value="stone" aria-pressed="false"><i class="swatch stone"></i>Stone</button>
+            <button class="tool" data-kind="terrain" data-value="water" aria-pressed="false"><i class="swatch water"></i>Water</button>
+          </div>
+          <div class="tool-group"><span class="tool-caption">THINGS</span>
+            <button class="tool" data-kind="object" data-value="tree" aria-pressed="false"><i class="object-glyph tree-glyph">♣</i>Tree</button>
+            <button class="tool" data-kind="object" data-value="house" aria-pressed="false"><i class="object-glyph house-glyph">⌂</i>House</button>
+            <button class="tool" data-kind="object" data-value="flower" aria-pressed="false"><i class="object-glyph flower-glyph">✿</i>Bloom</button>
+            <button class="tool" data-kind="object" data-value="lamp" aria-pressed="false"><i class="object-glyph lamp-glyph">✦</i>Lamp</button>
+            <button class="tool" data-kind="object" data-value="path" aria-pressed="false"><i class="object-glyph">↗</i>Path</button>
+            <button class="tool" data-kind="object" data-value="bridge" aria-pressed="false"><i class="object-glyph">⌁</i>Bridge</button>
+          </div>
+          <div class="tool-group"><span class="tool-caption">CLEAR</span><button class="tool erase-tool" data-kind="erase" data-value="erase" aria-pressed="false">⌫ Erase</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
