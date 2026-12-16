@@ -2,7 +2,7 @@
 
 Pocketworld is a small, original isometric island-builder. Its board art is drawn from code into a canvas; every island is made from the same editable grid, not a pre-rendered scene.
 
-**Planned demo:** https://astafofo.github.io/pocketworld/
+**Live demo:** https://astafofo.github.io/pocketworld/
 
 ## Features
 - Seeded islands with editable grass, sand, stone, and water tiles.
